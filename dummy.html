@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Baronix Hero Sequence</title>
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400;600;900&family=Courier+Prime&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #f8f6f3;
+        --text-color: #111111;
+        --accent-color: #c6a75e;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-container {
+        width: 100%;
+        height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 10;
+      }
+
+      .sequence-text {
+        position: absolute;
+        width: 100%;
+        text-align: center;
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .font-serif-italic {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 400;
+      }
+
+      .font-inter-bold {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .highlight {
+        color: var(--accent-color);
+      }
+
+      /* 01. Mass production ignores you (0s - 2.5s) */
+
+      .typewriter-wrapper-01 {
+        display: inline-block;
+        overflow: hidden;
+        border-right: 0.15em solid var(--text-color);
+        white-space: nowrap;
+        width: 0;
+        margin: 0 auto;
+        /* Using serif italic for differentiation per request */
+        font-family: "Playfair Display", serif;
+        font-weight: 400;
+        font-style: italic;
+
+        animation:
+          typewriter01 1.5s steps(40, end) forwards,
+          blink-caret01 0.75s step-end 2;
+      }
+
+      #text-01 {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        opacity: 1;
+        animation: text01-exit 0.5s 2s forwards;
+      }
+
+      @keyframes typewriter01 {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+          border-right-color: transparent;
+        }
+      }
+
+      @keyframes blink-caret01 {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: var(--text-color);
+        }
+      }
+
+      @keyframes text01-exit {
+        to {
+          opacity: 0;
+          filter: blur(10px);
+          transform: translateX(50px);
+        }
+      }
+
+      /* 02. We don't (2.5s - 4s) */
+      #text-02 {
+        animation: scaleUpThud 1.5s 2.5s forwards;
+      }
+      @keyframes scaleUpThud {
+        0% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        60% {
+          transform: scale(1.2);
+        }
+        80% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* 03. Products that adapt to your life (4s - 6.5s) */
+      #text-03 {
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        animation: blurToClear 2.5s 4s forwards;
+      }
+      @keyframes blurToClear {
+        0% {
+          filter: blur(15px);
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        30% {
+          opacity: 1;
+        }
+        80% {
+          filter: blur(0px);
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          filter: blur(0px);
+          opacity: 0;
+        }
+      }
+
+      /* 04. The Baronix (6.5s - 8.5s entry) */
+      .final-brand-container {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        animation: fadeInContainer 0.1s 6.5s forwards;
+      }
+      @keyframes fadeInContainer {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .mask-container {
+        overflow: hidden;
+        position: relative;
+        padding-bottom: 5px;
+      }
+
+      .separator-line {
+        width: 0;
+        height: 1px;
+        background-color: var(--accent-color);
+        margin: 10px auto;
+        animation: expandLine 1s 6.5s forwards cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #text-04 {
+        /* The Baronix. */
+        font-family: "Inter", sans-serif;
+        font-size: 82px;
+        font-weight: 300; /* Bold for engineered feel */
+        letter-spacing: -2px; /* Slight negative spacing for solid look */
+        transform: translateY(110%);
+        animation: slideUpReveal 1.5s 7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+      @keyframes expandLine {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+          max-width: 600px;
+        }
+      }
+
+      @keyframes slideUpReveal {
+        from {
+          transform: translateY(110%);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      /* 05. Built for Individuals (8.5s +) */
+      .typewriter-wrapper {
+        display: inline-block;
+        overflow: hidden;
+        white-space: nowrap;
+        margin: 0 auto;
+        letter-spacing: 0;
+        width: 0;
+        opacity: 0;
+        animation: typewriter 2s cubic-bezier(0.25, 1, 0.5, 1) 8.5s forwards;
+      }
+
+      #text-05 {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 72px;
+        font-weight: 300; /* Extra light for bespoke feel */
+        text-align: center;
+        margin-top: 0;
+        color: var(--text-color);
+      }
+
+      .highlight-text {
+        color: var(--accent-color);
+        font-style: italic;
+        font-family: "Playfair Display", serif;
+      }
+
+      @keyframes typewriter {
+        from {
+          width: 0;
+          opacity: 1;
+        }
+        to {
+          width: 100%;
+          opacity: 1;
+        }
+      }
+
+      /* Psychological Layer (Parallax Background) */
+      .parallax-bg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 25vw;
+        font-family: "Inter", sans-serif;
+        font-weight: 900;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(0, 0, 0, 0.05);
+        z-index: 1;
+        opacity: 1;
+        pointer-events: none;
+        transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Psychological Layer -->
+    <div class="parallax-bg" id="parallax-text">UNIQUE</div>
+
+    <div class="hero-container">
+      <!-- Sequence Steps -->
+
+      <!-- Step 01: Mass production ignores individuality. -->
+      <div id="text-01" class="sequence-text">
+        <div class="typewriter-wrapper-01">
+          Mass production
+          <span class="highlight-text">ignores</span> individuality.
+        </div>
+      </div>
+
+      <!-- Step 02: We don't. -->
+      <div id="text-02" class="sequence-text">
+        <span class="font-inter-bold">We don't.</span>
+      </div>
+
+      <!-- Step 03: Products that adapt to your life. -->
+      <div id="text-03" class="sequence-text">
+        Products that <span class="highlight-text">adapt</span> to your life.
+      </div>
+
+      <!-- Final Composition -->
+      <div class="final-brand-container">
+        <div class="mask-container">
+          <div id="text-04">The Baronix.</div>
+        </div>
+        <p>
+        <div id="text-05">
+          <div class="typewriter-wrapper">
+            Built for <span class="highlight-text">Individuals.</span>
+          </div>
+        </div></p>
+      </div>
+    </div>
+
+    <script>
+      // Parallax Effect
+      const parallaxText = document.getElementById("parallax-text");
+
+      document.addEventListener("mousemove", (e) => {
+        const x = (window.innerWidth / 2 - e.pageX) / 25;
+        const y = (window.innerHeight / 2 - e.pageY) / 25;
+
+        requestAnimationFrame(() => {
+          parallaxText.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+        });
+      });
+    </script>
+  </body>
+</html>
